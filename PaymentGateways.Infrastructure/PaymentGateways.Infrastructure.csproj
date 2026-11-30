@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+	<ItemGroup>
+	  <None Remove="ExternalServices\cvoxvfpp.q3s~" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Dapper" Version="2.1.79" />
+		<PackageReference Include="Hangfire.Core" Version="1.8.24" />
+		<PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.10" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.25">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.25">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.5" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="Oracle.EntityFrameworkCore" Version="8.23.26100" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="7.1.2" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\PaymentGateways.Application\PaymentGateways.Application.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="System.ServiceModel.Http" Version="8.*" />
+		<PackageReference Include="System.ServiceModel.NetTcp" Version="8.*" />
+		<PackageReference Include="System.ServiceModel.Primitives" Version="8.*" />
+	</ItemGroup>
+</Project>
