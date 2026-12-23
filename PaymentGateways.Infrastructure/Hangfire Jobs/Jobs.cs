@@ -62,7 +62,7 @@ namespace PaymentGateways.Infrastructure.Hangfire_Jobs
                         await _ibanRepository.RecordVerifyFailure(
                             requestId,
                             failure?.ResponseCode,
-                            failure?.ResponseCodeDetails ?? response.ErrorDescription ?? response.ResponseMessage);
+                            failure?.ResponseCodeDetails ?? response.ResponseDescription ?? response.ResponseMessage);
                         failed++;
                     }
                 }

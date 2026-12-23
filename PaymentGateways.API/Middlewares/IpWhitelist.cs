@@ -59,7 +59,7 @@ namespace PaymentGateways.Api.Middlewares
             {
                 ResponseCode = Enums.ResponseCode.UNAUTHORIZED,
                 ResponseMessage = "Unauthorized",
-                ErrorDescription = message
+                ResponseDescription = message
             };
             var jsonResponse = JsonConvert.SerializeObject(response, new JsonSerializerSettings
             {

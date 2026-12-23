@@ -36,7 +36,7 @@ namespace PaymentGateways.Api.Filters
                             {
                                 ResponseCode = Enums.ResponseCode.VALIDATION_ERROR,
                                 ResponseMessage = "Validation Error",
-                                ErrorDescription = $"XSS payload detected"
+                                ResponseDescription = $"XSS payload detected"
                             });
                             return; 
                         }

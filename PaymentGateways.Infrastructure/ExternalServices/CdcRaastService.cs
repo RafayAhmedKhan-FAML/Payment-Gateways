@@ -89,7 +89,7 @@ namespace PaymentGateways.Infrastructure.ExternalServices
                     {
                         ResponseCode = Enums.ResponseCode.FAILURE,
                         ResponseMessage = $"Title Fetch Failed: HTTP {(int)response.StatusCode}",
-                        ErrorDescription = responseContent
+                        ResponseDescription = responseContent
                     };
                 }
 
@@ -127,7 +127,7 @@ namespace PaymentGateways.Infrastructure.ExternalServices
                 {
                     ResponseCode = Enums.ResponseCode.FAILURE,
                     ResponseMessage = $"Title Fetch Failed: {responseCode}",
-                    ErrorDescription = responseDetails
+                    ResponseDescription = responseDetails
                 };
             }
             catch (Exception ex)
@@ -191,7 +191,7 @@ namespace PaymentGateways.Infrastructure.ExternalServices
                     {
                         ResponseCode = Enums.ResponseCode.FAILURE,
                         ResponseMessage = $"Verify Pairing Failed: HTTP {(int)response.StatusCode}",
-                        ErrorDescription = responseContent
+                        ResponseDescription = responseContent
                     };
                 }
 
@@ -237,7 +237,7 @@ namespace PaymentGateways.Infrastructure.ExternalServices
                 {
                     ResponseCode = Enums.ResponseCode.FAILURE,
                     ResponseMessage = "Failure",
-                    ErrorDescription = details,
+                    ResponseDescription = details,
                     Data = new PairingStatusResult { ResponseCode = responseCode, ResponseCodeDetails = details }
                 };
             }

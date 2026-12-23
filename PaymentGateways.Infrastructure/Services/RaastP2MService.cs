@@ -36,7 +36,7 @@ namespace PaymentGateways.Infrastructure.Services
                     return new AppResponse
                     {
                         ResponseMessage = "Invalid request.",
-                        ErrorDescription = "Request body is empty."
+                        ResponseDescription = "Request body is empty."
                     };
                 }
 
@@ -48,7 +48,7 @@ namespace PaymentGateways.Infrastructure.Services
                     return new AppResponse
                     {
                         ResponseMessage = "Invalid CNIC.",
-                        ErrorDescription = "CNIC must be 13 digits."
+                        ResponseDescription = "CNIC must be 13 digits."
                     };
                 }
 
@@ -57,7 +57,7 @@ namespace PaymentGateways.Infrastructure.Services
                     return new AppResponse
                     {
                         ResponseMessage = "Invalid IBAN.",
-                        ErrorDescription = "IBAN format is incorrect."
+                        ResponseDescription = "IBAN format is incorrect."
                     };
                 }
 
@@ -71,7 +71,7 @@ namespace PaymentGateways.Infrastructure.Services
                     {
                         ResponseCode = Enums.ResponseCode.SUCCESS,
                         ResponseMessage = "Success",
-                        ErrorDescription = string.Empty,
+                        ResponseDescription = string.Empty,
                         Data = new
                         {
                             Cnic = existing.Cnic,
@@ -104,7 +104,7 @@ namespace PaymentGateways.Infrastructure.Services
                     {
                         ResponseCode = Enums.ResponseCode.SUCCESS,
                         ResponseMessage = "Title Fetched Successfully.",
-                        ErrorDescription = string.Empty,
+                        ResponseDescription = string.Empty,
                         Data = new
                         {
                             Cnic = cleanCnic,
@@ -119,7 +119,7 @@ namespace PaymentGateways.Infrastructure.Services
                 {
                     ResponseCode = Enums.ResponseCode.FAILURE,
                     ResponseMessage = "Failure",
-                    ErrorDescription = fetchTitle.ErrorDescription ?? fetchTitle.ResponseMessage
+                    ResponseDescription = fetchTitle.ResponseDescription ?? fetchTitle.ResponseMessage
                 };
             }
             catch (Exception ex)

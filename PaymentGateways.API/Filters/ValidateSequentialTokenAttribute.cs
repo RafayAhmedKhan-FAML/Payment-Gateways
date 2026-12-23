@@ -45,7 +45,7 @@ namespace PaymentGateways.Api.Filters
                     {
                         ResponseCode = Enums.ResponseCode.UNAUTHORIZED,
                         ResponseMessage = "Unauthorized",
-                        ErrorDescription = "Invalid Token / Token Expired."
+                        ResponseDescription = "Invalid Token / Token Expired."
                     })
                     {
                         StatusCode = 401

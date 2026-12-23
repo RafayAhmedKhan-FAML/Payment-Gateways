@@ -1,13 +1,4 @@
-using PaymentGateways.Api.Middlewares;
-using PaymentGateways.Application;
-using PaymentGateways.Application.DTOs;
-using PaymentGateways.Application.Interfaces;
-using PaymentGateways.Domain;
-using PaymentGateways.Infrastructure;
-using PaymentGateways.Infrastructure.ExternalServices;
-using PaymentGateways.Infrastructure.Hangfire_Jobs;
-using PaymentGateways.Infrastructure.Persistence;
-using PaymentGateways.Infrastructure.Services;
+using FaysalFundsWhatsapp.Infrastructure.ExternalServices;
 using Hangfire;
 using Hangfire.Common;
 using Hangfire.Oracle.Core;
@@ -18,7 +9,16 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Newtonsoft.Json;
-using System.DirectoryServices.Protocols;
+using PaymentGateways.Api.Middlewares;
+using PaymentGateways.Application;
+using PaymentGateways.Application.DTOs;
+using PaymentGateways.Application.Interfaces;
+using PaymentGateways.Domain;
+using PaymentGateways.Infrastructure;
+using PaymentGateways.Infrastructure.ExternalServices;
+using PaymentGateways.Infrastructure.Hangfire_Jobs;
+using PaymentGateways.Infrastructure.Persistence;
+using PaymentGateways.Infrastructure.Services;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
 using System.Text.Json;
@@ -173,7 +173,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             {
                 ResponseCode = Enums.ResponseCode.UNAUTHORIZED,
                 ResponseMessage = "Unauthorized",
-                ErrorDescription = "Invalid Token / Token Expired.",
+                ResponseDescription = "Invalid Token / Token Expired.",
             };
 
             await context.Response.WriteAsJsonAsync(response);
@@ -210,8 +210,11 @@ builder.Services.AddHttpClient<ICdcRaastService, CdcRaastService>(client =>
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IRaastP2MService, RaastP2MService>();
+builder.Services.AddScoped<IRaastP2PService, RaastP2PService>();
 builder.Services.AddScoped<ICdcRaastService, CdcRaastService>();
 builder.Services.AddScoped<IIbanRepository, IbanRepository>();
+builder.Services.AddScoped<IEmailService, FamlEmailService>();
+
 builder.Services.AddScoped<Jobs>();
 
 //************************************************************************************************************************//
@@ -306,7 +309,7 @@ app.Use(async (context, next) =>
         {
             ResponseCode = Enums.ResponseCode.EXCEPTION,
             ResponseMessage = "Exception",
-            ErrorDescription = safeMessage,
+            ResponseDescription = safeMessage,
         };
 
         var json = JsonConvert.SerializeObject(errorResponse);

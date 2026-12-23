@@ -1,9 +1,11 @@
-﻿using PaymentGateways.Application.DTOs;
-using PaymentGateways.Application.Interfaces;
-using Dapper;
+﻿using Dapper;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Oracle.ManagedDataAccess.Client;
+using PaymentGateways.Application.DTOs;
+using PaymentGateways.Application.Interfaces;
+using PaymentGateways.Infrastructure.Persistence;
 using System.Data;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -14,10 +16,12 @@ namespace PaymentGateways.Infrastructure.Services
     public class AuthService : IAuthService
     {
         private readonly IConfiguration _configuration;
+        private readonly PaymentGatewaysContext _context;
         private readonly string _connectionString;
-        public AuthService(IConfiguration configuration)
+        public AuthService(IConfiguration configuration, PaymentGatewaysContext context)
         {
             _configuration = configuration;
+            _context = context;
             _connectionString = configuration.GetConnectionString("CS")!;
         }
         private IDbConnection CreateConnection() => new OracleConnection(_connectionString);
@@ -25,15 +29,26 @@ namespace PaymentGateways.Infrastructure.Services
 
         public async Task<TokenResponseDto> GetToken(TokenDto request)
         {
-            var userName = _configuration["Jwt:UserName"];
-            var password = _configuration["Jwt:Password"];
-
-            if (request.UserName != userName || request.Password != password)
+            var channel = await GetCredentials(request.Channel);
+            if (channel is null)
             {
                 return new TokenResponseDto
                 {
                     Response = "Failure",
-                    ErrorDescription = "Invalid Credentials",
+                    ResponseDescription = "Invalid Channel",
+                    AccessToken = "",
+                    ExpiresIn = "0",
+                    ResponseCode = "01"
+                };
+
+            }
+
+            if (request.UserName != channel.UserName || request.Password != channel.Password)
+            {
+                return new TokenResponseDto
+                {
+                    Response = "Failure",
+                    ResponseDescription = "Invalid Credentials",
                     AccessToken = "",
                     ExpiresIn = "0",
                     ResponseCode = "01"
@@ -43,7 +58,7 @@ namespace PaymentGateways.Infrastructure.Services
             var secretKey = _configuration["Jwt:Key"];
             var issuer = _configuration["Jwt:Issuer"];
             var audience = _configuration["Jwt:Audience"];
-            var expiryInMinutes = double.Parse(_configuration["Jwt:ExpiresInMinutes"] ?? "3");
+            var expiryInMinutes = double.Parse(_configuration["Jwt:ExpiresInMinutes"] ?? "5");
 
             var tokenHandler = new JwtSecurityTokenHandler();
             var key = Encoding.ASCII.GetBytes(secretKey!);
@@ -68,7 +83,7 @@ namespace PaymentGateways.Infrastructure.Services
             return await Task.FromResult(new TokenResponseDto
             {
                 Response = "Success",
-                ErrorDescription = "",
+                ResponseDescription = "",
                 AccessToken = jwtToken,
                 ExpiresIn = (expiryInMinutes * 60).ToString("F1"),
                 ResponseCode = "00"
@@ -79,7 +94,7 @@ namespace PaymentGateways.Infrastructure.Services
         {
             using var connection = CreateConnection();
 
-            string query = @"SELECT *FROM FAML_APPLICATION_CHANNELS WHERE CHANNEL_NAME = :ChannelName";
+            string query = @"SELECT * FROM FAML_APPLICATION_CHANNELS WHERE CHANNEL_NAME = :ChannelName";
 
             var data = await connection.QueryFirstOrDefaultAsync<ApplicationChannelDto>(
                 query,

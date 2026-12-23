@@ -20,6 +20,14 @@ namespace PaymentGateways.Domain
             public const string BLOCKED = "BLOCKED";
         }
 
+        public static class ApplicationChannel
+        {
+            public const string WHATSAPP = "WHATSAPP";
+            public const string RAASTP2P = "RAAST";
+            public const string DIRECTFN = "DFN";
+            public const string EASYPAISA = "EASYPAISA";
+        }
+
         public static class AccountType
         {
             public const string SARMAYAKARI = "Sarmayakari CIS";

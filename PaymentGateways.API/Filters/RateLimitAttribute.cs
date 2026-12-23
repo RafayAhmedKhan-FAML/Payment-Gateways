@@ -21,7 +21,7 @@ namespace PaymentGateways.Api.Filters
                 {
                     ResponseCode = Enums.ResponseCode.UNAUTHORIZED,
                     ResponseMessage = "Unauthorized",
-                    ErrorDescription = "Identity mismatch."
+                    ResponseDescription = "Identity mismatch."
                 });
                 return;
             }
@@ -45,7 +45,7 @@ namespace PaymentGateways.Api.Filters
                         {
                             ResponseCode = Enums.ResponseCode.TOO_MANY_REQUESTS,
                             ResponseMessage = "Too Many Requests",
-                            ErrorDescription = $"Too many requests. Please try again later."
+                            ResponseDescription = $"Too many requests. Please try again later."
                         });
                         return;
                     }

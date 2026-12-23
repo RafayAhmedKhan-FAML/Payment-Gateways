@@ -17,7 +17,9 @@ public partial class PaymentGatewaysContext : DbContext
     }
 
     public virtual DbSet<FamlApplicationChannel> FamlApplicationChannels { get; set; }
-    public DbSet<RaastIbanTitle> RaastIbanTitle { get; set; }
+    public virtual DbSet<FamlFolioRaast> FamlFolioRaasts { get; set; }
+
+    public virtual DbSet<RaastIbanTitle> RaastIbanTitle { get; set; }
 
     public virtual DbSet<HfAggregatedCounter> HfAggregatedCounters { get; set; }
 
@@ -116,6 +118,33 @@ public partial class PaymentGatewaysContext : DbContext
             entity.Property(e => e.Value)
                 .HasPrecision(10)
                 .HasColumnName("VALUE");
+        });
+
+        modelBuilder.Entity<FamlFolioRaast>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToTable("FAML_FOLIO_RAAST");
+
+            entity.Property(e => e.Foliono)
+                .HasMaxLength(20)
+                .IsUnicode(false)
+                .HasColumnName("FOLIONO");
+            entity.Property(e => e.Fundcode)
+                .HasMaxLength(20)
+                .IsUnicode(false)
+                .HasColumnName("FUNDCODE");
+            entity.Property(e => e.RaastChannel)
+                .HasMaxLength(36)
+                .IsUnicode(false)
+                .HasColumnName("RAAST_CHANNEL");
+            entity.Property(e => e.RaastCreated)
+                .HasColumnType("DATE")
+                .HasColumnName("RAAST_CREATED");
+            entity.Property(e => e.Raastid)
+                .HasMaxLength(24)
+                .IsUnicode(false)
+                .HasColumnName("RAASTID");
         });
 
         modelBuilder.Entity<HfCounter>(entity =>
